@@ -18,6 +18,7 @@
     "better-ajv-errors": "^1.2.0",
     "chalk": "^4.1.2",
     "cosmiconfig": "^7.1.0",
+    "debug": "^4.3.4",
     "pkg-up": "^3.1.0"
   }
 }

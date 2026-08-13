@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 const arg = require('arg');
-const chalk = require('chalk');
 const getConfig = require('../src/config/config-mgr');
 const start = require('../src/commands/start');
+const logger = require('../src/logger')('bin');
 
 try {
   const args = arg({
@@ -10,18 +10,20 @@ try {
     '--build': Boolean,
   });
 
+  logger.debug('Received args', args);
+
   if (args['--start']) {
     const config = getConfig();
     start(config);
   }
 } catch (e) {
-  console.log(chalk.yellow(e.message));
+  logger.warning(e.message);
   console.log();
   usage();
 }
 
 function usage() {
-  console.log(`${chalk.bold('tool [CMD]')}
-  ${chalk.cyan('--start')}\tStarts the app
-  ${chalk.cyan('--build')}\tBuilds the app`);
+  logger.log(`tool [CMD]
+  --start\tStarts the app
+  --build\tBuilds the app`);
 }
