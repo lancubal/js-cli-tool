@@ -9,7 +9,7 @@ try {
   });
 
   if (args['--start']) {
-    console.log(chalk.bgCyanBright('starting the app'));
+    console.log(chalk.cyan.bold('starting the app'));
   }
 } catch (e) {
   console.log(chalk.yellow(e.message));
@@ -18,7 +18,7 @@ try {
 }
 
 function usage() {
-  console.log(`${chalk.whiteBright('tool [CMD]')}
-  ${chalk.greenBright('--start')}\tStarts the app
-  ${chalk.greenBright('--build')}\tBuilds the app`);
+  console.log(`${chalk.bold('tool [CMD]')}
+  ${chalk.cyan('--start')}\tStarts the app
+  ${chalk.cyan('--build')}\tBuilds the app`);
 }
