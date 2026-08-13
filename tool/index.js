@@ -1,9 +1,23 @@
 #!/usr/bin/env node
 const arg = require('arg');
 
-const args = arg({
-  '--start': Boolean,
-  '--build': Boolean,
-});
+try {
+  const args = arg({
+    '--start': Boolean,
+    '--build': Boolean,
+  });
 
-console.log(args);
+  if (args['--start']) {
+    console.log('starting the app');
+  }
+} catch (e) {
+  console.log(e.message);
+  console.log();
+  usage();
+}
+
+function usage() {
+  console.log(`tool [CMD]
+  --start\tStarts the app
+  --build\tBuilds the app`);
+}
