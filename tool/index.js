@@ -1,3 +1,9 @@
 #!/usr/bin/env node
+const arg = require('arg');
 
-console.log("Hello from tool!");
+const args = arg({
+  '--start': Boolean,
+  '--build': Boolean,
+});
+
+console.log(args);
